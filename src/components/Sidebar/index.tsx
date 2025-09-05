@@ -1,34 +1,15 @@
-import React, { useState } from 'react'
-
-const CHARACTERS = [
-  {
-    id: 1,
-    name: 'Rick Sanchez',
-    image: 'https://rickandmortyapi.com/api/character/avatar/1.jpeg',
-  },
-  {
-    id: 2,
-    name: 'Morty Smith',
-    image: 'https://rickandmortyapi.com/api/character/avatar/2.jpeg',
-  },
-  {
-    id: 3,
-    name: 'Summer Smith',
-    image: 'https://rickandmortyapi.com/api/character/avatar/3.jpeg',
-  },
-  {
-    id: 4,
-    name: 'Beth Smith',
-    image: 'https://rickandmortyapi.com/api/character/avatar/4.jpeg',
-  },
-]
+import { useState } from 'react'
+import { useApp } from '../../contexts'
+import { useNavigate } from 'react-router'
 
 export function Sidebar() {
+  const navigate = useNavigate()
+  const { characters, loading } = useApp()
   const [search, setSearch] = useState('')
+  const handleClick = (id: number) => {
+    navigate(`/character/${id}`)
+  }
 
-  const filtered = CHARACTERS.filter((char) =>
-    char.name.toLowerCase().includes(search.toLowerCase())
-  )
   return (
     <aside className="fixed inset-0 md:static w-full md:w-[320px] md:flex-none bg-white border-r border-gray-200 flex flex-col">
       <div className="sticky top-0 bg-white p-4 border-b border-gray-200">
@@ -42,24 +23,38 @@ export function Sidebar() {
       </div>
 
       <div className="flex-1 overflow-y-auto">
-        <div className="divide-y divide-gray-100">
-          {filtered.map((char) => (
-            <button
-              key={char.id}
-              className="w-full flex items-center gap-3 p-4 hover:bg-gray-50 transition-colors text-left"
-            >
-              <img
-                src={char.image}
-                alt={char.name}
-                className="w-12 h-12 rounded-full object-cover"
-              />
-              <span className="font-medium text-sm">{char.name}</span>
-            </button>
-          ))}
-          {filtered.length === 0 && (
-            <div className="p-4 text-center text-sm text-gray-500">
-              No characters found
-            </div>
+        <div className="divide-y divide-gray-100 overflow-y-auto">
+          {loading ? (
+            <>
+              {[...Array(8)].map((_, index) => (
+                <div key={index} className="w-full flex items-center gap-3 p-4">
+                  <div className="w-12 h-12 rounded-full bg-gray-200 animate-pulse" />
+                  <div className="h-4 bg-gray-200 rounded w-32 animate-pulse" />
+                </div>
+              ))}
+            </>
+          ) : (
+            <>
+              {characters.map((char) => (
+                <button
+                  key={char.id}
+                  onClick={() => handleClick(char.id)}
+                  className="w-full flex items-center gap-3 p-4 hover:bg-gray-50 transition-colors text-left"
+                >
+                  <img
+                    src={char.image}
+                    alt={char.name}
+                    className="w-12 h-12 rounded-full object-cover"
+                  />
+                  <span className="font-medium text-sm">{char.name}</span>
+                </button>
+              ))}
+              {characters.length === 0 && (
+                <div className="p-4 text-center text-sm text-gray-500">
+                  No characters found
+                </div>
+              )}
+            </>
           )}
         </div>
       </div>
