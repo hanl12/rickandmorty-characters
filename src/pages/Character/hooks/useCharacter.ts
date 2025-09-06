@@ -6,7 +6,7 @@ import type { Character } from '../../../types'
 
 export function useCharacter() {
   const { id } = useParams()
-  const { characters } = useApp()
+  const { characters, toggleFavorite, isFavorite } = useApp()
   const { fetchCharacter, loading } = useGetCharacters()
 
   const [character, setCharacter] = useState<Character | undefined>(undefined)
@@ -26,8 +26,16 @@ export function useCharacter() {
     }
   }, [id, characters, fetchCharacter])
 
+  const handleToggleFavorite = () => {
+    if (character) {
+      toggleFavorite(character)
+    }
+  }
+
   return {
     loading,
     character,
+    isFavorite,
+    handleToggleFavorite,
   }
 }
