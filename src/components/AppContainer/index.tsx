@@ -10,7 +10,7 @@ export function AppContainer({ children }: AppContainerProps) {
   const { isHome, isNotFound } = useAppContainer()
 
   return (
-    <div className="min-h-screen md:flex overflow-hidden">
+    <div className="h-screen flex overflow-hidden">
       <div
         className={`${
           isNotFound

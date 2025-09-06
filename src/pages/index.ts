@@ -1,3 +1,3 @@
 export * from './Home'
 export * from './NotFound'
-export * from './Characters'
+export * from './Character'

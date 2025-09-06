@@ -6,7 +6,7 @@ export function Character() {
   if (loading) {
     return (
       <div className="p-4 max-w-xl mx-auto">
-        <div className="w-full h-64 bg-gray-200 rounded-lg shadow-lg mb-6 animate-pulse" />
+        <div className="w-24 h-24 bg-gray-200 rounded-full shadow-lg mb-6 animate-pulse" />
 
         <div className="h-8 bg-gray-200 rounded w-3/4 mb-4 animate-pulse" />
 
@@ -41,7 +41,7 @@ export function Character() {
       <img
         src={character.image}
         alt={character.name}
-        className="w-full h-64 object-cover rounded-lg shadow-lg mb-6"
+        className="w-24 h-24 object-cover rounded-full shadow-lg mb-6"
       />
 
       <h1 className="text-2xl font-bold mb-4">{character.name}</h1>

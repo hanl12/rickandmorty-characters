@@ -6,6 +6,12 @@ export interface Character {
   image: string
 }
 
+export type Search = {
+  name?: string
+  species?: 'all' | 'human' | 'alien'
+  character?: 'all' | 'starred' | 'others'
+}
+
 export interface SearchFilters {
   search: string
   species: 'all' | 'human' | 'alien'
@@ -23,6 +29,9 @@ export interface QueryResults {
 
 export interface QueryVariables {
   page: number
+  name?: string
+  species?: 'all' | 'human' | 'alien'
+  character?: 'all' | 'starred' | 'others'
 }
 
 export interface QueryCharacterResults {

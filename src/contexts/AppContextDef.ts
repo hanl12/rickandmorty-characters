@@ -4,8 +4,10 @@ import type { Character } from '../types'
 interface AppContextValue {
   loading: boolean
   characters: Character[]
-  search: string
-  setSearch: (value: string) => void
+  getCharacters: () => Promise<void>
+  setNameToSearch: (name: string) => void
+  setSpecieToSearch: (species: 'all' | 'human' | 'alien') => void
+  setCharacterToSearch: (character: 'all' | 'starred' | 'others') => void
 }
 
 export const AppContext = createContext<AppContextValue | undefined>(undefined)
