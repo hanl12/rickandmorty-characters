@@ -1,102 +1,106 @@
 # Rick and Morty Characters Explorer
 
-Una aplicación web moderna que permite explorar y gestionar tus personajes favoritos de Rick and Morty. Construida con React, TypeScript y Vite, ofrece una experiencia de usuario fluida y responsive.
+A modern web application that allows you to explore and manage your favorite Rick and Morty characters. Built with React, TypeScript, and Vite, it offers a smooth and responsive user experience.
 
 ![Rick and Morty Characters Explorer](./public/vite.svg)
 
-## ✨ Características
+## ✨ Features
 
-- 🔍 Búsqueda de personajes en tiempo real
-- 🏷️ Filtrado por múltiples criterios
-- ❤️ Gestión de personajes favoritos
-- 📱 Diseño responsive
-- 🎨 Interfaz moderna con Tailwind CSS
-- 🚀 Rendimiento optimizado
-- ⚡ Carga de datos eficiente con GraphQL
+- 🔍 Real-time character search
+- 🏷️ Multiple criteria filtering
+- ❤️ Favorite characters management
+- 📱 Responsive design
+- 🎨 Modern interface with Tailwind CSS
+- 🚀 Optimized performance
+- ⚡ Efficient data loading with GraphQL
 
-## 🛠️ Tecnologías
+## 🛠️ Tech Stack
 
-- **React 19** - Framework de UI
-- **TypeScript** - Tipado estático
-- **Vite** - Build tool y dev server
-- **Apollo Client** - Cliente GraphQL
-- **React Router** - Enrutamiento
-- **Tailwind CSS** - Estilos
+- **React 19** - UI Framework
+- **TypeScript** - Static typing
+- **Vite** - Build tool and dev server
+- **Apollo Client** - GraphQL client
+- **React Router** - Routing
+- **Tailwind CSS** - Styling
 - **Vitest** - Testing
-- **Testing Library** - Pruebas de componentes
+- **Testing Library** - Component testing
 
-## 🚀 Inicio Rápido
+## 🚀 Quick Start
 
-1. **Clona el repositorio**
+1. **Clone the repository**
 
 ```bash
-git clone <url-del-repositorio>
+git clone <repository-url>
 cd rm-characters
 ```
 
-2. **Instala las dependencias**
+2. **Install dependencies**
 
 ```bash
 npm install
 ```
 
-3. **Inicia el servidor de desarrollo**
+3. **Start development server**
 
 ```bash
 npm run dev
 ```
 
-4. **Abre la aplicación**
-   Navega a `http://localhost:5173`
+4. **Open the application**
+   Navigate to `http://localhost:5173`
 
-## 📚 Scripts Disponibles
+## 📚 Available Scripts
 
-- `npm run dev` - Inicia el servidor de desarrollo
-- `npm run build` - Construye la aplicación para producción
-- `npm run preview` - Previsualiza la build de producción
-- `npm run test` - Ejecuta los tests
-- `npm run test:watch` - Ejecuta los tests en modo watch
-- `npm run lint` - Ejecuta el linter
+- `npm run dev` - Start development server
+- `npm run build` - Build for production
+- `npm run preview` - Preview production build
+- `npm run test` - Run tests
+- `npm run test:watch` - Run tests in watch mode
+- `npm run lint` - Run linter
 
-## 🏗️ Estructura del Proyecto
+## 🏗️ Project Structure
 
 ```
 src/
-├── assets/         # Recursos estáticos
-├── components/     # Componentes React reutilizables
+├── assets/         # Static assets
+├── components/     # Reusable React components
 │   ├── AppContainer/
 │   ├── Sidebar/
 │   └── ...
-├── contexts/       # Contextos de React
-├── graphql/        # Queries y configuración de GraphQL
-├── hooks/          # Hooks personalizados
-├── lib/           # Utilidades y configuraciones
-├── pages/         # Componentes de página
-└── types/         # Definiciones de tipos TypeScript
+├── contexts/       # React contexts
+├── graphql/        # GraphQL queries and config
+├── hooks/          # Custom hooks
+├── lib/           # Utilities and configurations
+├── pages/         # Page components
+└── types/         # TypeScript type definitions
 ```
 
 ## 🧪 Testing
 
-La aplicación utiliza Vitest y Testing Library para las pruebas. Los tests están ubicados junto a los componentes que prueban en directorios `__tests__`.
+The application uses Vitest and Testing Library for testing. Tests are located next to their components in `__tests__` directories.
 
 ```bash
-# Ejecutar todos los tests
+# Run all tests
 npm run test
 
-# Ejecutar tests en modo watch
+# Run tests in watch mode
 npm run test:watch
 ```
 
-## 🔧 Configuración
+## 🔧 Configuration
 
-- **Vite** - La configuración se encuentra en `vite.config.ts`
-- **TypeScript** - Configurado en `tsconfig.json`
-- **ESLint** - Reglas definidas en `eslint.config.js`
-- **Tailwind** - Configuración en `tailwind.config.js`
+- **Vite** - Configuration in `vite.config.ts`
+- **TypeScript** - Settings in `tsconfig.json`
+- **ESLint** - Rules defined in `eslint.config.js`
+- **Tailwind** - Configuration in `tailwind.config.js`
 
 ## 📱 Responsive Design
 
-La aplicación está diseñada para funcionar en diferentes tamaños de pantalla:
+The application is designed to work seamlessly across different screen sizes:
+
+- Mobile: < 768px
+- Tablet: 768px - 1024px
+- Desktop: > 1024px
 
 - Mobile: < 768px
 - Tablet: 768px - 1024px

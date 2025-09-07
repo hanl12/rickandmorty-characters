@@ -1,6 +1,8 @@
+import { useNavigate } from 'react-router-dom'
 import { useCharacter } from './hooks'
 
 export function Character() {
+  const navigate = useNavigate()
   const { character, loading, handleToggleFavorite, isFavorite } =
     useCharacter()
 
@@ -38,7 +40,26 @@ export function Character() {
   }
 
   return (
-    <div className="p-4 max-w-xl mx-auto">
+    <div className="px-2 md:px-4 py-4 max-w-xl mx-auto">
+      <button
+        onClick={() => navigate('/')}
+        className="md:hidden mb-4 p-2 -ml-1 hover:bg-primary/10 rounded-lg transition-colors flex items-center text-primary"
+      >
+        <svg
+          xmlns="http://www.w3.org/2000/svg"
+          fill="none"
+          viewBox="0 0 24 24"
+          strokeWidth={2}
+          stroke="currentColor"
+          className="w-5 h-5 mr-1"
+        >
+          <path
+            strokeLinecap="round"
+            strokeLinejoin="round"
+            d="M10.5 19.5L3 12m0 0l7.5-7.5M3 12h18"
+          />
+        </svg>
+      </button>
       <div className="flex items-start justify-between mb-6">
         <img
           src={character.image}
