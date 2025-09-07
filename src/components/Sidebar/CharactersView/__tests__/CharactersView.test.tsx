@@ -2,7 +2,7 @@ import { render, screen } from '@testing-library/react'
 import { describe, it, expect, vi } from 'vitest'
 import CharactersView from '..'
 import * as hooks from '../hooks'
-import type { Character } from '../../../../types'
+import type { Character } from '@/types'
 
 vi.mock('../CharacterItem', () => ({
   CharacterItem: ({ character }: { character: Character }) => (

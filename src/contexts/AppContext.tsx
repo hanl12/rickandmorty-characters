@@ -1,8 +1,8 @@
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
-import type { Character, CharacterType, Search, SpeciesType } from '../types'
 import { useGetCharacters } from '../hooks'
 import { AppContext } from './AppContextDef'
+import type { Character, CharacterType, Search, SpeciesType } from '../types'
 
 interface AppProviderProps {
   children: ReactNode

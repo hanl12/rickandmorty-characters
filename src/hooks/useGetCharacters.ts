@@ -1,3 +1,4 @@
+import { useState } from 'react'
 import { client } from '../lib/apollo'
 import { GET_CHARACTER, GET_CHARACTERS } from '../graphql'
 import type {
@@ -7,7 +8,6 @@ import type {
   QueryVariables,
   Search,
 } from '../types'
-import { useState } from 'react'
 
 export function useGetCharacters() {
   const [loading, setLoading] = useState(false)

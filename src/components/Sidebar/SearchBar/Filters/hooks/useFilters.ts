@@ -1,6 +1,6 @@
 import { useState, useEffect } from 'react'
-import { useApp } from '../../../../../contexts'
-import type { CharacterType, SpeciesType } from '../../../../../types'
+import { useApp } from '@/contexts'
+import type { CharacterType, SpeciesType } from '@/types'
 
 export function useFilters() {
   const { setCharacterToSearch, setSpecieToSearch, search } = useApp()

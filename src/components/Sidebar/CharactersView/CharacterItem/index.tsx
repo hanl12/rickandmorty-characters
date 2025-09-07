@@ -1,5 +1,5 @@
-import { useApp } from '../../../../contexts'
-import type { Character } from '../../../../types'
+import { useApp } from '@/contexts'
+import type { Character } from '@/types'
 
 interface CharacterItemProps {
   character: Character

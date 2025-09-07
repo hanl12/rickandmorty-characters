@@ -1,5 +1,5 @@
 import { useState } from 'react'
-import { useApp } from '../../../../contexts'
+import { useApp } from '@/contexts'
 
 export function useSearchBar() {
   const { setNameToSearch } = useApp()

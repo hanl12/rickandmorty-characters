@@ -1,8 +1,8 @@
 import { useEffect, useState } from 'react'
 import { useParams } from 'react-router'
-import { useGetCharacters } from '../../../hooks'
-import { useApp } from '../../../contexts'
-import type { Character } from '../../../types'
+import { useApp } from '@/contexts'
+import type { Character } from '@/types'
+import { useGetCharacters } from '@/hooks'
 
 export function useCharacter() {
   const { id } = useParams()

@@ -1,69 +1,103 @@
-# React + TypeScript + Vite
+# Rick and Morty Characters Explorer
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+Una aplicación web moderna que permite explorar y gestionar tus personajes favoritos de Rick and Morty. Construida con React, TypeScript y Vite, ofrece una experiencia de usuario fluida y responsive.
 
-Currently, two official plugins are available:
+![Rick and Morty Characters Explorer](./public/vite.svg)
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## ✨ Características
 
-## Expanding the ESLint configuration
+- 🔍 Búsqueda de personajes en tiempo real
+- 🏷️ Filtrado por múltiples criterios
+- ❤️ Gestión de personajes favoritos
+- 📱 Diseño responsive
+- 🎨 Interfaz moderna con Tailwind CSS
+- 🚀 Rendimiento optimizado
+- ⚡ Carga de datos eficiente con GraphQL
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+## 🛠️ Tecnologías
 
-```js
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- **React 19** - Framework de UI
+- **TypeScript** - Tipado estático
+- **Vite** - Build tool y dev server
+- **Apollo Client** - Cliente GraphQL
+- **React Router** - Enrutamiento
+- **Tailwind CSS** - Estilos
+- **Vitest** - Testing
+- **Testing Library** - Pruebas de componentes
 
-      // Remove tseslint.configs.recommended and replace with this
-      ...tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      ...tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      ...tseslint.configs.stylisticTypeChecked,
+## 🚀 Inicio Rápido
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+1. **Clona el repositorio**
+
+```bash
+git clone <url-del-repositorio>
+cd rm-characters
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+2. **Instala las dependencias**
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default tseslint.config([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm install
 ```
+
+3. **Inicia el servidor de desarrollo**
+
+```bash
+npm run dev
+```
+
+4. **Abre la aplicación**
+   Navega a `http://localhost:5173`
+
+## 📚 Scripts Disponibles
+
+- `npm run dev` - Inicia el servidor de desarrollo
+- `npm run build` - Construye la aplicación para producción
+- `npm run preview` - Previsualiza la build de producción
+- `npm run test` - Ejecuta los tests
+- `npm run test:watch` - Ejecuta los tests en modo watch
+- `npm run lint` - Ejecuta el linter
+
+## 🏗️ Estructura del Proyecto
+
+```
+src/
+├── assets/         # Recursos estáticos
+├── components/     # Componentes React reutilizables
+│   ├── AppContainer/
+│   ├── Sidebar/
+│   └── ...
+├── contexts/       # Contextos de React
+├── graphql/        # Queries y configuración de GraphQL
+├── hooks/          # Hooks personalizados
+├── lib/           # Utilidades y configuraciones
+├── pages/         # Componentes de página
+└── types/         # Definiciones de tipos TypeScript
+```
+
+## 🧪 Testing
+
+La aplicación utiliza Vitest y Testing Library para las pruebas. Los tests están ubicados junto a los componentes que prueban en directorios `__tests__`.
+
+```bash
+# Ejecutar todos los tests
+npm run test
+
+# Ejecutar tests en modo watch
+npm run test:watch
+```
+
+## 🔧 Configuración
+
+- **Vite** - La configuración se encuentra en `vite.config.ts`
+- **TypeScript** - Configurado en `tsconfig.json`
+- **ESLint** - Reglas definidas en `eslint.config.js`
+- **Tailwind** - Configuración en `tailwind.config.js`
+
+## 📱 Responsive Design
+
+La aplicación está diseñada para funcionar en diferentes tamaños de pantalla:
+
+- Mobile: < 768px
+- Tablet: 768px - 1024px
+- Desktop: > 1024px

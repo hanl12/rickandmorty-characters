@@ -1,6 +1,6 @@
 import { useNavigate } from 'react-router'
-import { useApp } from '../../../../contexts'
-import type { Character } from '../../../../types'
+import { useApp } from '@/contexts'
+import type { Character } from '@/types'
 
 export function useCharactersView() {
   const navigate = useNavigate()

@@ -1,6 +1,6 @@
-import filterIcon from '../../../assets/filter.svg'
 import { Filters } from './Filters'
 import { useSearchBar } from './hooks'
+import filterIcon from '@/assets/filter.svg'
 
 export function SearchBar() {
   const searchUtils = useSearchBar()
