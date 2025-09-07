@@ -1,7 +1,8 @@
 import { createContext } from 'react'
-import type { Character } from '../types'
+import type { Character, Search } from '../types'
 
 interface AppContextValue {
+  search?: Search
   loading: boolean
   characters: Character[]
   favorites: Character[]

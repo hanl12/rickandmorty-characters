@@ -5,12 +5,12 @@ export default {
     extend: {
       colors: {
         primary: {
-          light: '#EEE3FF', // Light purple
-          DEFAULT: '#8054C7', // Main purple
-          dark: '#5A3696', // Dark purple
+          light: '#EEE3FF',
+          DEFAULT: '#8054C7',
+          dark: '#5A3696',
         },
         success: {
-          DEFAULT: '#63D838', // Green
+          DEFAULT: '#63D838',
         },
       },
       screens: {

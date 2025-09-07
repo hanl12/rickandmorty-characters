@@ -20,9 +20,9 @@ export function useCharactersView() {
 
   return {
     loading,
-    favoriteCharacters,
-    regularCharacters,
     handleClick,
+    regularCharacters,
+    favoriteCharacters,
     handleToggleFavorite,
   }
 }

@@ -6,7 +6,7 @@ export function SearchBar() {
   const searchUtils = useSearchBar()
 
   return (
-    <div className="sticky top-0 p-4 border-b border-primary/20">
+    <div className="sticky top-0 p-4 border-b border-primary/20 z-40">
       <div className="relative">
         <button
           tabIndex={0}

@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react'
 import { useEffect, useState } from 'react'
-import type { Character, Search } from '../types'
+import type { Character, CharacterType, Search, SpeciesType } from '../types'
 import { useGetCharacters } from '../hooks'
 import { AppContext } from './AppContextDef'
 
@@ -39,11 +39,13 @@ export function AppProvider({ children }: AppProviderProps) {
     setSearch((prev) => ({ ...prev, name }))
   }
 
-  const setSpecieToSearch = (species: 'all' | 'human' | 'alien') => {
-    setSearch((prev) => ({ ...prev, species }))
+  const setSpecieToSearch = (species: SpeciesType) => {
+    if (species === 'human' || species === 'alien') {
+      setSearch((prev) => ({ ...prev, species }))
+    }
   }
 
-  const setCharacterToSearch = (character: 'all' | 'starred' | 'others') => {
+  const setCharacterToSearch = (character: CharacterType) => {
     setSearch((prev) => ({ ...prev, character }))
   }
 
@@ -61,9 +63,30 @@ export function AppProvider({ children }: AppProviderProps) {
     return favorites.some((fav) => fav.id === id)
   }
 
+  const filteredCharacters = characters.filter((character) => {
+    if (search?.character) {
+      const isStarred = isFavorite(character.id)
+      if (search.character === 'starred' && !isStarred) return false
+      if (search.character === 'others' && isStarred) return false
+    }
+
+    if (search?.species && search.species !== 'all') {
+      if (search.species === 'human' && character.species !== 'Human')
+        return false
+      if (search.species === 'alien' && character.species === 'Human')
+        return false
+    }
+
+    if (search?.name) {
+      return character.name.toLowerCase().includes(search.name.toLowerCase())
+    }
+
+    return true
+  })
+
   const value = {
+    search,
     loading,
-    characters,
     favorites,
     isFavorite,
     getCharacters,
@@ -71,6 +94,7 @@ export function AppProvider({ children }: AppProviderProps) {
     setNameToSearch,
     setSpecieToSearch,
     setCharacterToSearch,
+    characters: filteredCharacters,
   }
 
   return <AppContext.Provider value={value}>{children}</AppContext.Provider>

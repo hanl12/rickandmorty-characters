@@ -6,6 +6,10 @@ export interface Character {
   image: string
 }
 
+export type CharacterType = 'all' | 'starred' | 'others'
+
+export type SpeciesType = 'all' | 'human' | 'alien'
+
 export type Search = {
   name?: string
   species?: 'all' | 'human' | 'alien'
